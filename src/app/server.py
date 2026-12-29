@@ -1,4 +1,4 @@
-"""SpaceXperiment control panel: start/stop training with tweakable parameters, run the tests and watch
+"""Lander command control panel: start/stop training with tweakable parameters, run the tests and watch
 the live view, all from the browser.
 
     python src/app/server.py --open          (or run_app.ps1)
@@ -826,7 +826,7 @@ def main():
     STATE["run"] = a.run or (runs[0] if runs else None)
     srv = Server(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}"   # avoids the slow IPv6 "localhost" lookup on Windows
-    print(f"SpaceXperiment app on {url}  (Ctrl+C to stop)", flush=True)
+    print(f"Lander command app on {url}  (Ctrl+C to stop)", flush=True)
     if a.open:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

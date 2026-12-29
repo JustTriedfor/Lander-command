@@ -1,12 +1,18 @@
 # Lander command
 
+[![Tests](https://github.com/JustTriedfor/Lander-command/actions/workflows/tests.yml/badge.svg)](https://github.com/JustTriedfor/Lander-command/actions/workflows/tests.yml)
+
 An open-source 2-D rocket-landing simulator for training and testing AI pilots.
 
 A booster comes in fast from the side, thousands of metres up, and has to brake with one throttleable engine, steer with a gimbal, grid fins and gas thrusters, and touch down softly on a small pad. You write (or train) the pilot. The simulator tells you how it went.
 
+![The trained network landing the booster: ignition, final descent and touchdown](assets/landing.gif)
+
+*`rt1_final`, the included neural network, landing at level 1 (seed 122): touchdown at 2.1 m/s, 0.7 m from the pad centre.*
+
 It is written in Python on its own rigid-body physics (no game engine), exposes a standard [Gymnasium](https://gymnasium.farama.org/) environment, and comes with a scripted pilot, a trained neural-network pilot, training tools, and a browser app for watching and monitoring flights.
 
-> **Early days.** This is the second version of a hobby project, and it is shared so other people can use it, break it and improve it. Some files, comments and the app's title bar still use the project's old name, **SpaceXperiment**.
+> **Early days.** This is the second version of a hobby project, and it is shared so other people can use it, break it and improve it. It continues [SpaceXperiment](https://github.com/JustTriedfor/SpaceXperiment), and some files and comments still use that name.
 
 ## What you get
 
@@ -18,7 +24,7 @@ It is written in Python on its own rigid-body physics (no game engine), exposes 
 - **Trained pilots included** (small, about 0.6 MB each) in `models/checkpoints/`, so you can fly something on the first day.
 - **A browser app**: a live viewer with telemetry panels, a replay *showcase* that loops saved landings without simulating anything, and a **monitoring ground** under the picture: a dense dashboard of readings, combined charts, gauges and landing margins.
 - **Two-lander modes**: two landers, two pads, either one shared network or one network each.
-- **157 tests.**
+- **160 tests**, run on every push.
 
 ## Quick start
 

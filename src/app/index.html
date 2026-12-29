@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpaceXperiment</title>
+<title>Lander command</title>
 <style>
   :root { --bg:#090c16; --panel:#10152a; --line:#1d2540; --ink:#dfe5fa; --mute:#7a84a8; --good:#6ee7a8; --bad:#f08a8a; --warn:#f2c46b; }
   * { box-sizing:border-box; }
@@ -319,7 +319,7 @@
     <div class="stage">
       <canvas id="view" width="1920" height="1080"></canvas>
       <div class="hudbar">
-        <span class="brand"><span class="dot"></span>SpaceXperiment</span>
+        <span class="brand"><span class="dot"></span>Lander command</span>
         <span class="chip2" id="chip">idle</span>
         <span class="hud" id="hud">no run selected</span>
         <span class="sub" id="status"></span>
@@ -427,7 +427,7 @@
       </div>
     </div>
     <aside class="judge" id="judge">
-      <div class="jhead"><span class="brand"><span class="dot"></span>SpaceXperiment</span><span class="chip2" id="jchip">replay</span><button class="jdock" id="jDock" title="Put this column to the right of the usual tabs under the picture, or back beside the picture">Move beside the tabs ↓</button>
+      <div class="jhead"><span class="brand"><span class="dot"></span>Lander command</span><span class="chip2" id="jchip">replay</span><button class="jdock" id="jDock" title="Put this column to the right of the usual tabs under the picture, or back beside the picture">Move beside the tabs ↓</button>
         <div class="seg" id="judgeSeg" title="Interface"><button data-mode="simple">Simple</button><button data-mode="advanced">Advanced</button><button data-mode="showcase" class="on">Showcase</button><button data-mode="recorder">Showcase Recorder</button></div></div>
       <div class="jcard" id="jNow"></div>
       <div class="jcard jslides"><div class="jtabs" id="jTabs"></div><div class="jslide" id="jSlide"></div></div>
@@ -744,7 +744,7 @@
 </div>
 <div class="recpage" id="recpage">
   <div class="recwrap">
-    <div class="rechead"><span class="brand"><span class="dot"></span>SpaceXperiment</span>
+    <div class="rechead"><span class="brand"><span class="dot"></span>Lander command</span>
       <div class="seg" id="recSeg" title="Interface"><button data-mode="simple">Simple</button><button data-mode="advanced">Advanced</button><button data-mode="showcase">Showcase</button><button data-mode="recorder" class="on">Showcase Recorder</button></div></div>
     <h1>Showcase Recorder</h1>
     <div class="dnote">Records the landings that the <b>Showcase</b> replays, and the numbers shown beside them. It does what <code>python tools\record_replays.py</code> does, without the command line. Nothing is simulated while the Showcase plays; the simulator only runs here, for about 15 seconds.</div>
@@ -1843,7 +1843,7 @@ function termResult(s) {
   const head = r.end === 'rest' ? `<span class="ok">LANDED${r.success ? ' \u2713 success' : ''}</span>` : `<span class="bad">${bad[r.end] || r.end}</span>`;
   termAppend(`&gt;&gt; ${head} <span class="ex">merit ${r.merit ?? 0} \u00b7 ${r.score} pts</span>`); termLast = null;
 }
-termAppend('SpaceXperiment flight terminal  <span class="ex"># live commands of the selected lander</span>');
+termAppend('Lander command flight terminal  <span class="ex"># live commands of the selected lander</span>');
 
 // ---- telemetry: live numbers for the selected lander, derived from the recorded frames and the simulator's own constants
 const TL = { g: 10, mass: 4.9589, mainN: 86.7, rcsN: 12, tiltLim: 32.5, dt: 1 / 50, aMax: 86.7 / 4.9589 - 10, ema: null, key: '' };    // aMax = best net braking (measured 7.45 m/s^2)
