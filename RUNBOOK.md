@@ -1,6 +1,6 @@
-# SpaceXperiment runbook
+# Lander command runbook
 
-How to start, run, watch, shut down and troubleshoot **SpaceXperiment**: the real-scale Falcon 9 landing version of the project (own 2-D physics, 3 km start at up to ~300 m/s, drag, g = 9.81, gimballed main engine + grid fins + two RCS systems).
+How to start, run, watch, shut down and troubleshoot **Lander command**: the real-scale Falcon 9 landing version of the project (own 2-D physics, 3 km start at up to ~300 m/s, drag, g = 9.81, gimballed main engine + grid fins + two RCS systems).
 Project folder: the folder that contains `src\` and `run_app.bat` (app on **http://127.0.0.1:8767**). The original Rocketeer one folder up is a separate project with its own runbook and its own app on port 8765; the two can run side by side. Read `SPACEXPERIMENT.md` for what the vehicle, spawn, rules and calibration are, and `REWARD.md` (sections 12-13) for the reward numbers.
 
 Everything below is PowerShell unless noted.
@@ -59,7 +59,7 @@ Rules: only one pipeline at a time; training will not start if any training is a
    .\run_app.ps1
    ```
    If scripts are blocked: `powershell -ExecutionPolicy Bypass -File .\run_app.ps1`, or double-click `run_app.bat`. Another port: `.\run_app.ps1 -Port 8768`. Leave the window open: it is the server. (Training runs as a separate process, so closing the server does not stop a run.)
-4. **(Optional) run the tests.** Tests tab, *Run tests* (should say PASSED), or `.\run_tests.ps1`. 120 tests, about 2 minutes.
+4. **(Optional) run the tests.** Tests tab, *Run tests* (should say PASSED), or `.\run_tests.ps1`. 160 tests, about 2 minutes.
 5. **Set the run up** in the **Parameters** tab (changed values are outlined in blue), then press **Start training** (top-right panel). The chip next to the title says *training*, the progress bar moves, and the Live tab fills with boosters within 10-30 s.
 
 Starting a run from the command line instead (same defaults, no web form):
@@ -359,6 +359,6 @@ Fuel: the budget is 4,500 kg of landing propellant; the expert needs a median of
 
 ## 10. Reference
 
-- Tests: `.\run_tests.ps1` or `python -m pytest tests -q` (86 tests). Parts of the old suites that touch the trainer start real training processes and can be flaky under heavy CPU load: rerun a single failure in isolation before suspecting a bug.
-- Sections of the Rocketeer runbook about 1 m landers, 50 steps per second, the 11-input 64-unit network, the 7.45 m/s^2 brake limit or "no atmosphere" do not apply here. In SpaceXperiment: 20 decisions per second, episodes of about 500-900 steps, the 18-input 256 x 256 network, ~21.7 m/s^2 net braking at full thrust (T/W 3.2 full, 1.3 at the 40% throttle floor), terminal velocity 184 m/s at sea level, drag and wind on.
+- Tests: `.\run_tests.ps1` or `python -m pytest tests -q` (160 tests). Parts of the old suites that touch the trainer start real training processes and can be flaky under heavy CPU load: rerun a single failure in isolation before suspecting a bug.
+- Sections of the Rocketeer runbook about 1 m landers, 50 steps per second, the 11-input 64-unit network, the 7.45 m/s^2 brake limit or "no atmosphere" do not apply here. In Lander command: 20 decisions per second, episodes of about 500-900 steps, the 18-input 256 x 256 network, ~21.7 m/s^2 net braking at full thrust (T/W 3.2 full, 1.3 at the 40% throttle floor), terminal velocity 184 m/s at sea level, drag and wind on.
 - Simulator cost: about 0.2 ms per step per environment (the Box2D original needed about 1 ms).
